@@ -15,6 +15,7 @@
     "device_version": "1.0.0"
   },
   "features": {
+    "audio": true,
     "bootmagic": true,
     "command": false,
     "console": false,
@@ -24,6 +25,9 @@
     "rgblight": false,
     "rgb_matrix": false,
     "oled": false
+  },
+  "audio": {
+    "driver": "pwm_hardware"
   },
   "matrix_pins": {
     "rows": ["GP11", "GP7", "GP6", "GP5", "GP4"],

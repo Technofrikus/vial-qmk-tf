@@ -6,5 +6,5 @@
 #define VIAL_UNLOCK_COMBO_COLS {2, 0}
 
 // Dynamic keymap settings
-#define DYNAMIC_KEYMAP_LAYER_COUNT 4
+#define DYNAMIC_KEYMAP_LAYER_COUNT 7
 #define COMBO_ONLY_FROM_LAYER 0
