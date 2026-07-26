@@ -1,6 +1,7 @@
 #include QMK_KEYBOARD_H
 #include <stdlib.h>
 #include "songs.h"
+#include "process_music.h"
 
 // Vial dynamic keymap layers
 enum layer_names {
@@ -16,7 +17,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    TD(0),   KC_J,    KC_K,    KC_L,    LT(3, KC_DOT),
         LSFT_T(KC_Z), KC_X, KC_C, KC_V, KC_B, KC_N, KC_M, KC_COMMA, RSFT_T(KC_DOT), KC_SLASH,
         KC_LALT, KC_LGUI, KC_LCTL, MO(2), KC_LALT, LT(1, KC_SPACE), KC_BSPC, KC_SPACE, QK_BOOT, KC_RALT,
-        KC_PGUP, KC_PGDN, KC_HOME, KC_LALT, KC_UP, KC_ENTER, KC_LEFT, KC_RIGHT, KC_INSERT, KC_MUTE
+        KC_PGUP, KC_PGDN, KC_HOME, KC_LALT, KC_UP, KC_ENTER, KC_LEFT, KC_RIGHT, KC_INSERT, MU_TOGG
     ),
 
     [_FN] = LAYOUT(
@@ -36,7 +37,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [_LAYER3] = LAYOUT(
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, LALT(KC_LEFT), KC_UP, LALT(KC_RIGHT), KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, LALT(KC_LEFT), KC_UP, LALT(KC_RIGHT), MU_TOGG,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_LEFT, KC_DOWN, KC_RIGHT, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
@@ -49,23 +50,32 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 void keyboard_post_init_user(void) {
     srand(timer_read32());
-    static float startup_song[][2] = SONG(Q__NOTE(_E6), Q__NOTE(_C6), Q__NOTE(_G6));
-    PLAY_SONG(startup_song);
+    // Play startup song only if audio is currently enabled
+    if (is_audio_on()) {
+        static float startup_song[][2] = SONG(Q__NOTE(_E6), Q__NOTE(_C6), Q__NOTE(_G6));
+        PLAY_SONG(startup_song);
+    }
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (!process_music(keycode, record)) {
+        return false;
+    }
+
     if (!record->event.pressed) {
         return true;
     }
 
-    if (keycode == KC_1) {
-        play_yapyap();
-    }
-    if (keycode == KC_2) {
-        play_powerup_melodies();
-          }
-    if (keycode == KC_3) {
-        play_never_song();
+    switch (keycode) {
+        case KC_1:
+            play_yapyap();
+            return false;
+        case KC_2:
+            play_powerup_melodies();
+            return false;
+        case KC_3:
+            play_never_song();
+            return false;
     }
     return true;
 }
