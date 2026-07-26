@@ -7,6 +7,33 @@
     "rows": 5,
     "cols": 10
   },
+  "customKeycodes": [
+    {
+      "name": "USER00",
+      "title": "Song: YapYap",
+      "shortName": "YAP"
+    },
+    {
+      "name": "USER01",
+      "title": "Song: PowerUp",
+      "shortName": "PWR"
+    },
+    {
+      "name": "USER02",
+      "title": "Song: RickRoll",
+      "shortName": "RICK"
+    },
+    {
+      "name": "USER03",
+      "title": "Song: Pacman",
+      "shortName": "PAC"
+    },
+    {
+      "name": "USER04",
+      "title": "Song: Tetris",
+      "shortName": "TET"
+    }
+  ],
   "layouts": {
     "labels": [
       [

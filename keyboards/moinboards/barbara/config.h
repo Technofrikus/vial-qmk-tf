@@ -12,6 +12,7 @@
 #define AUDIO_CLICKY
 #define AUDIO_CLICKY_FREQ_DEFAULT 440.0f
 #define AUDIO_CLICKY_DURATION_DEFAULT 10
+#define AUDIO_CLICKY_ON_DEFAULT false
 
 /* Audio tone multiplexing for simultaneous tones */
 // #define AUDIO_ENABLE_TONE_MULTIPLEXING

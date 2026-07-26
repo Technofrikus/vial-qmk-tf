@@ -11,6 +11,14 @@ enum layer_names {
     _LAYER3
 };
 
+enum custom_keycodes {
+    USER00 = SAFE_RANGE,
+    USER01,
+    USER02,
+    USER03,
+    USER04
+};
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
         KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,
@@ -38,8 +46,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [_LAYER3] = LAYOUT(
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, LALT(KC_LEFT), KC_UP, LALT(KC_RIGHT), MU_TOGG,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_LEFT, KC_DOWN, KC_RIGHT, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        USER00, USER01, USER02, USER03, USER04, KC_TRNS, KC_LEFT, KC_DOWN, KC_RIGHT, KC_TRNS,
+        KC_CLCK, CK_UP, CK_DOWN, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
     )
@@ -58,32 +66,29 @@ void keyboard_post_init_user(void) {
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    if (!process_music(keycode, record)) {
-        return false;
-    }
-
     if (!record->event.pressed) {
         return true;
     }
 
     switch (keycode) {
-        case KC_1:
+        case USER00:
             play_yapyap();
-            return true;
-        case KC_2:
+            return false;
+        case USER01:
             play_powerup_melodies();
-            return true;
-        case KC_3:
+            return false;
+        case USER02:
             play_never_song();
-            return true;
-        case KC_4:
+            return false;
+        case USER03:
             play_pacman_song();
-            return true;
-        case KC_5:
+            return false;
+        case USER04:
             play_tetris_song();
-            return true;
+            return false;
     }
-    return true;
+
+    return process_music(keycode, record);
 }
 #endif
 
