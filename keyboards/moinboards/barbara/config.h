@@ -4,11 +4,14 @@
 #define MATRIX_ROWS 5
 #define MATRIX_COLS 10
 
-/* Speaker directly connected to GP8 (PWM4, channel A) with current-limiting resistor */
 #define AUDIO_PIN GP8
 #define AUDIO_PWM_DRIVER PWMD4
 #define AUDIO_PWM_CHANNEL RP2040_PWM_CHANNEL_A
 #define AUDIO_INIT_DELAY
+
+#define AUDIO_CLICKY
+#define AUDIO_CLICKY_FREQ_DEFAULT 440.0f
+#define AUDIO_CLICKY_DURATION_DEFAULT 10
 
 /* Audio tone multiplexing for simultaneous tones */
 // #define AUDIO_ENABLE_TONE_MULTIPLEXING

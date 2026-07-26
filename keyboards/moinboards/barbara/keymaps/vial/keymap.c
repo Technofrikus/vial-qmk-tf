@@ -69,13 +69,19 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case KC_1:
             play_yapyap();
-            return false;
+            return true;
         case KC_2:
             play_powerup_melodies();
-            return false;
+            return true;
         case KC_3:
             play_never_song();
-            return false;
+            return true;
+        case KC_4:
+            play_pacman_song();
+            return true;
+        case KC_5:
+            play_tetris_song();
+            return true;
     }
     return true;
 }
