@@ -1,5 +1,6 @@
 #include QMK_KEYBOARD_H
 #include <stdlib.h>
+#include "songs.h"
 
 // Vial dynamic keymap layers
 enum layer_names {
@@ -14,7 +15,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,
         KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    TD(0),   KC_J,    KC_K,    KC_L,    LT(3, KC_DOT),
         LSFT_T(KC_Z), KC_X, KC_C, KC_V, KC_B, KC_N, KC_M, KC_COMMA, RSFT_T(KC_DOT), KC_SLASH,
-        KC_LALT, KC_LGUI, KC_LCTL, MO(2), KC_LALT, LT(1, KC_SPACE), KC_BSPC, KC_SPACE, KC_RGUI, KC_RALT,
+        KC_LALT, KC_LGUI, KC_LCTL, MO(2), KC_LALT, LT(1, KC_SPACE), KC_BSPC, KC_SPACE, QK_BOOT, KC_RALT,
         KC_PGUP, KC_PGDN, KC_HOME, KC_LALT, KC_UP, KC_ENTER, KC_LEFT, KC_RIGHT, KC_INSERT, KC_MUTE
     ),
 
@@ -46,37 +47,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 #ifdef AUDIO_ENABLE
 #include "audio.h"
 
-// Higher-pitched syllables for the amplified speaker (~125 ms per note)
-static float yap_ya[2][2] = SONG(S__NOTE(_E5), S__NOTE(_A6));
-static float yap_ba[2][2] = SONG(S__NOTE(_C5), S__NOTE(_C6));
-static float yap_do[2][2] = SONG(S__NOTE(_G6), S__NOTE(_D5));
-static float yap_ko[2][2] = SONG(S__NOTE(_F5), S__NOTE(_F4));
-static float yap_li[2][2] = SONG(S__NOTE(_E6), S__NOTE(_B6));
-static float yap_mu[2][2] = SONG(S__NOTE(_C5), S__NOTE(_F4));
-static float yap_pe[2][2] = SONG(S__NOTE(_F5), S__NOTE(_E6));
-static float yap_wa[2][2] = SONG(S__NOTE(_A4), S__NOTE(_A6));
-
-static float (*const syllables[])[2] = {
-    yap_ya, yap_ba, yap_do, yap_ko, yap_li, yap_mu, yap_pe, yap_wa,
-};
-#define NUM_SYLLABLES (sizeof(syllables) / sizeof(syllables[0]))
-
-#define YAPYAP_NOTE_COUNT 80
-#define YAPYAP_DURATION_MULT 4U
-
-static float yapyap_song[YAPYAP_NOTE_COUNT][2];
-
-static void play_10s_yapyap(void) {
-    for (uint8_t i = 0; i < YAPYAP_NOTE_COUNT; i += 2) {
-        uint8_t idx = rand() % NUM_SYLLABLES;
-        for (uint8_t n = 0; n < 2; n++) {
-            yapyap_song[i + n][0] = syllables[idx][n][0];
-            yapyap_song[i + n][1] = syllables[idx][n][1] * YAPYAP_DURATION_MULT;
-        }
-    }
-    audio_play_melody(&yapyap_song, YAPYAP_NOTE_COUNT, false);
-}
-
 void keyboard_post_init_user(void) {
     srand(timer_read32());
     static float startup_song[][2] = SONG(Q__NOTE(_E6), Q__NOTE(_C6), Q__NOTE(_G6));
@@ -88,8 +58,14 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         return true;
     }
 
-    if (keycode == KC_A) {
-        play_10s_yapyap();
+    if (keycode == KC_1) {
+        play_yapyap();
+    }
+    if (keycode == KC_2) {
+        play_powerup_melodies();
+          }
+    if (keycode == KC_3) {
+        play_never_song();
     }
     return true;
 }
